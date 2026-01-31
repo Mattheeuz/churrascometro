@@ -1,0 +1,116 @@
+<section class=" section-calcular-churrasco container mx-auto py-10 ">
+    <mat-stepper orientation="vertical" 
+    [linear]="true" 
+    class="w-full mx-auto rounded bg-red-300" 
+    #stepper>
+    <mat-step [stepControl]="formPessoas">
+
+        <form [formGroup]="formPessoas">
+
+            <ng-template matStepLabel>
+                Quantidade de Pessoas:
+            </ng-template>
+
+            <mat-form-field class="w-full">
+
+                <mat-label> Adultos</mat-label>
+
+                <input matInput type="number" 
+                formControlName="adultos"
+                min="0"
+                 placeholder="adultos">
+            </mat-form-field>
+
+            <mat-form-field class="w-full">
+                
+                <mat-label> Crianças</mat-label>
+
+                <input matInput type="number" 
+                formControlName="criancas" 
+                min="0"
+                placeholder="Crianças">
+
+            </mat-form-field>
+
+            <mat-error class="mt-2" *ngIf="formPessoas.get('adultos')?.hasError('min')">
+                Pelo menos um adulto é obrigatório
+            </mat-error>
+
+            <button mat-flat-button color="primary" 
+            matStepperNext [disabled]="formPessoas.invalid || formPessoas.get ('adultos')?.value === 0">
+                Avançar
+            </button>
+        </form>
+
+    </mat-step >
+
+    <mat-step [stepControl]="formCarnes">
+
+        <form [formGroup]="formCarnes">
+
+            <ng-template matStepLabel=>Carnes:</ng-template>
+
+            <ng-container *ngFor="let carne of carneLista" >
+
+                <mat-checkbox [formControlName]="carne.value">
+                    {{carne.label}}
+                </mat-checkbox>
+
+            </ng-container> 
+
+            <button mat-flat-button color="primary" matStepperNext class="ml-2" > Avançar </button>
+
+        </form>
+
+    </mat-step>
+    <mat-step [stepControl]="formBebidas">
+
+        <form [formGroup]="formBebidas">
+
+            <ng-template matStepLabel=>Bebidas:</ng-template>
+
+            <ng-container *ngFor="let bebida of bebidaLista" >
+
+                <mat-checkbox [formControlName]="bebida.value">
+                    {{bebida.label}}
+                </mat-checkbox>
+
+            </ng-container> 
+
+            <button mat-flat-button color="primary" (click)="calcularPreco()" class="ml-2" >
+                Calcular 
+            </button>
+
+        </form>
+
+    </mat-step>
+
+    </mat-stepper>
+
+</section>
+
+<section class="container mx-auto mt-4">
+
+    <ng-container *ngIf= "loading" class="flex justify-center">
+
+        <mat-spinner color="warn" diameter="100"></mat-spinner>
+
+    </ng-container>
+
+    <div *ngIf="exibirResultados">
+        {{this.valor_total| currency: 'BRL'}}
+
+    </div>
+
+</section>
+
+<section class="section-rodape flex items-center justify-end bg-orange-500 h-10">
+
+    <button mat-button (click)="rolarParaTopo('header')">
+
+        <mat-icon>arrow_upward</mat-icon>
+
+    </button>
+
+
+</section>

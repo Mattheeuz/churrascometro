@@ -1,0 +1,28 @@
+<mat-toolbar id="header" class="h-28" color="primary">
+  <mat-toolbar-row
+    class="flex justify-between !h-full items-center bg-orange-400"
+  [ngClass]="{'!sm:flex-row-reverse': !isHome }">
+  @if (!isHome) {
+
+    <menu class="block sm:hidden ">
+      <button mat-icon-button [matMenuTriggerFor]="menu">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <mat-menu #menu="matMenu">
+
+        <button mat-menu-item [routerLink]="['']">Home</button>
+
+      </mat-menu>
+    </menu>
+    <menu class="hidden sm:flex">
+      
+      <button mat-menu-item [routerLink]="['']">Home</button>
+
+    </menu>
+  }
+    <figure class=" flex justify-start items-center gap-4 sm:flex-row-reverse cursor-pointer bg-red-900 rounded-2xl">
+        <figcaption [routerLink]="['']" >Churrascômetro</figcaption>
+        <img src="../assets/churras.jpg"  [routerLink]="['']" class="size-20 rounded-2xl" alt="logo">
+    </figure>
+  </mat-toolbar-row>
+</mat-toolbar>
